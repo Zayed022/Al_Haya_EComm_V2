@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { bootstrapAdmin, login, logout, me } from '../controllers/authController.js';
+import { requireAdmin } from '../middleware/requireAdmin.js';
+const router = Router();
+const asyncRoute = (handler) => (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
+router.post('/login', asyncRoute(login));
+router.post('/logout', asyncRoute(logout));
+router.get('/me', requireAdmin, asyncRoute(me));
+router.post('/bootstrap-admin', asyncRoute(bootstrapAdmin));
+export default router;
