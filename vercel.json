@@ -13,7 +13,8 @@
     },
     "api": {
       "root": "server",
-      "framework": "express"
+      "framework": "express",
+      "entrypoint": "src/server.js"
     }
   },
   "rewrites": [
